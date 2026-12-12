@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroWise – بروتوتايب</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div>
+      <h1>AeroWise</h1>
+      <p class="sub">بروتوتايب تفاعلي</p>
+    </div>
+    <div class="pcard prow">
+      <h2>اللغة والثيم</h2>
+      <div class="pseg" id="pLang"><button data-v="ar">عربي</button><button data-v="en">English</button></div>
+      <div class="pseg" id="pTheme"><button data-v="light">فاتح</button><button data-v="dark">داكن</button></div>
+    </div>
+    <div class="pcard">
+      <h2>Screens</h2>
+      <div class="plist" id="pList" dir="ltr"></div>
+    </div>
+    <button class="pbtn" id="pFill">تعبئة بيانات الرحلة</button>
+  </aside>
+  <div>
+    <div class="phone"><div class="app" id="app" data-t="light">
+      <div class="sb" id="sb"></div>
+      <div class="scr" id="scr"></div>
+      <div class="dim" id="dim"></div>
+      <div class="sheet" id="sheet"></div>
+      <div class="toast" id="toast"></div>
+    </div></div>
+    <div class="where" id="where"></div>
+  </div>
+</div>
+<script src="js/core/helpers.js"></script>
+<script src="js/core/icons.js"></script>
+<script src="js/data/data.js"></script>
+<script src="js/data/strings.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/components/ui.js"></script>
+<script src="js/screens/01-splash.js"></script>
+<script src="js/screens/02-onboarding.js"></script>
+<script src="js/screens/03-home.js"></script>
+<script src="js/screens/04-flight-form.js"></script>
+<script src="js/screens/05-loading.js"></script>
+<script src="js/screens/06-result.js"></script>
+<script src="js/screens/07-alternatives.js"></script>
+<script src="js/screens/08-flights.js"></script>
+<script src="js/screens/09-hotels.js"></script>
+<script src="js/screens/10-rides.js"></script>
+<script src="js/screens/11-flight-details.js"></script>
+<script src="js/screens/12-hotel-details.js"></script>
+<script src="js/screens/13-ride-details.js"></script>
+<script src="js/components/popups.js"></script>
+<script src="js/router.js"></script>
+<script src="js/prototype-panel.js"></script>
+</body>
+</html>
