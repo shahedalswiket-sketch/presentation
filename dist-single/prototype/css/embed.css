@@ -1,0 +1,20 @@
+/* Layout used only when the prototype is shown inside the presentation (index.html?embed).
+   Phone + a compact control panel, centred side by side; no page scrollbar, only the screen list scrolls. */
+html.embed,html.embed body{overflow:hidden}
+.embed .wrap{height:100vh;min-height:0;display:flex;justify-content:center;align-items:center;gap:40px;padding:10px 24px}
+.embed .wrap>div:last-child{display:flex;flex-direction:column;align-items:center;flex:none}
+/* The phone is laid out at its real size (390 x 844) and scaled to fit, so screens never get squeezed.
+   --z is set by the small script in index.html from the frame height. */
+.embed .phone{--h:844px;zoom:var(--z,.7)}
+.embed .where{display:none}
+.embed .side{flex:none;width:270px;max-width:270px;height:calc(100vh - 28px);align-self:center;overflow:hidden;padding:0;gap:10px}
+.embed .side h1{font-size:18px}
+.embed .side .sub{font-size:12.5px}
+.embed .pcard{padding:11px 12px;border-radius:14px}
+.embed .pcard h2{margin-bottom:7px}
+.embed .prow{display:grid;gap:6px}
+.embed .pseg button{min-height:32px;padding:5px;font-size:13.5px}
+.embed .pcard:has(.plist){flex:1;min-height:0;display:flex;flex-direction:column}
+.embed .plist{flex:1;max-height:none;font-size:13.5px}
+.embed .plist button{min-height:30px;padding:5px 9px}
+.embed .pbtn{min-height:38px;padding:7px 12px;font-size:13.5px}
