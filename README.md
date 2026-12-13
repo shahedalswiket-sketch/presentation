@@ -9,6 +9,7 @@ npm install
 npm run dev            # opens a local server (http://localhost:5173)
 npm run build          # production build in /dist (for Vercel)
 npm run build:single   # ONE html file in /dist-single (opens without a server)
+                       # double-clicking the root index.html opens that file too
 ```
 On Vercel: import the repo — Framework "Vite", Build Command `npm run build`, Output `dist`.
 
@@ -22,7 +23,7 @@ src/
   slides/index.js         ORDER of the slides + who presents each one
   slides/opening/         Title, Outline
   slides/ch1/             Fatima (Background, Problem), Raghad (Aim), Hawraa (Motivation/Scope/Contribution)
-  slides/ch2/             Jood (Selection, Years, Classification), Remas (Gap, Justification)
+  slides/ch2/             Jood (Selection & classification, Years, Key takeaways), Remas (Gap, Justification)
   slides/ch3/             Zahra K (Approach, Workflow A/B/C), Shahad T (Dataset, Preprocessing),
                           Fajer (Tools, Algorithms), Rahma (Functional, Non-functional)
   slides/ch4/             Zahra A (Architecture), Fatimah S (Sequence diagrams),

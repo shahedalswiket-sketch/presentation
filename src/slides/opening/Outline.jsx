@@ -4,7 +4,7 @@ import { PRESENTERS as P } from "../../data/team.js";
 
 const PARTS = [
   { n: 1, t: "Introduction", d: "Background · Problem statement · Aim & objectives · Motivation, scope & contribution", who: [P.fatima, P.raghad, P.hawraa], jump: "background" },
-  { n: 2, t: "Literature Review", d: "Search & selection · Classification of studies · Research gap · Justification", who: [P.jood, P.remas], jump: "selection" },
+  { n: 2, t: "Literature Review", d: "Selection & classification · Key takeaways · Research gap · Justification", who: [P.jood, P.remas], jump: "selection" },
   { n: 3, t: "Methodology & Requirements", d: "Approach & workflow · Dataset · Tools & algorithms · System requirements", who: [P.zahraK, P.shahad, P.fajer, P.rahma], jump: "approach" },
   { n: 4, t: "System Design", d: "Architecture · Sequence diagrams · Prototype · Evaluation plan · Timeline", who: [P.zahraA, P.fatimah, P.shahed, P.yamna], jump: "architecture" },
 ];

@@ -1,5 +1,5 @@
 const delayMin=p=>p<40?0:Math.max(10,Math.round((10+(p-40)*1.4)/5)*5);
-const resFoot=d=>{const T=t();return d?`<button class="btn" data-a="go" data-to="recs">${T.seeAlt}</button><button class="btn out" data-a="again">${T.another}</button>`:`<button class="btn" data-a="again">${T.another}</button><button class="btn sec" data-a="go" data-to="recs">${T.seeOpts}</button>`};
+const resFoot=d=>{const T=t();return d?`<button class="btn" data-a="go" data-to="recs">${T.seeAlt}</button><button class="btn out" data-a="again">${T.another}</button>`:`<button class="btn" data-a="again">${T.another}</button>`};
 /* top 3 factors for each result level: [key, raises?, strength 0–1] */
 const FX=[[['time',0,.86],['wx',0,.62],['airline',0,.44]],
           [['route',1,.78],['wx',1,.56],['time',0,.38]],

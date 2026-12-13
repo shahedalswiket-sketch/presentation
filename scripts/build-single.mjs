@@ -10,6 +10,7 @@ await build({
 const js = readFileSync("dist-single/tmp/main.js", "utf8");
 const css = readFileSync("dist-single/tmp/main.css", "utf8");
 const html = readFileSync("index.html", "utf8")
+  .replace(/<!--file-redirect-->[\s\S]*?<!--\/file-redirect-->\n?/, "") // the root index.html sends file:// visitors here
   .replace('<script type="module" src="/src/main.jsx"></script>', () => `<script>${js.replace(/<\/script/g, "<\\/script")}</script>`)
   .replace("</head>", () => `<style>${css}</style>\n</head>`);
 mkdirSync("dist-single", { recursive: true });

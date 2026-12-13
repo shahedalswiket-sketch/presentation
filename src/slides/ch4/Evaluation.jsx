@@ -4,10 +4,10 @@ import { Count, Icon, SlideTitle } from "../../components/ui.jsx";
 
 const METHODS = ["Model Performance Testing", "Functional Testing", "Usability Testing", "Response Time Testing"];
 const METRICS = [
-  { icon: "target", l: "Accuracy", v: <>≥ <Count to={70} suf="%" /></> },
-  { icon: "layers", l: "Recall (Delayed Class)", v: <>≥ <Count to={70} suf="%" /></> },
-  { icon: "trend", l: "F1-Score", v: <>≥ <Count to={0.7} dec={2} /></> },
-  { icon: "clock", l: "MAE", v: <>≤ <Count to={15} /> minutes</> },
+  { icon: "target", l: "Accuracy", v: <>≥ <Count to={72} suf="%" /></> },
+  { icon: "layers", l: "Recall (Delayed Class)", v: <>≥ <Count to={70.8} dec={1} suf="%" /></> },
+  { icon: "trend", l: "F1-Score", v: <>≥ <Count to={0.711} dec={3} /></> },
+  { icon: "clock", l: "MAE", v: <>≤ <Count to={12.9} dec={1} /> minutes</> },
   { icon: "sparkle", l: "Response Time", v: <>≤ <Count to={3} /> seconds</> },
 ];
 const SYSTEM = [["gear", "Recommendation Accuracy"], ["lang", "Bilingual Interface Testing"], ["chart", "SHAP Explainability"], ["shield", "Error Handling"]];

@@ -12,7 +12,7 @@ import MotivationScope from "./ch1/MotivationScope.jsx";
 
 import StudySelection from "./ch2/StudySelection.jsx";
 import PublicationYears from "./ch2/PublicationYears.jsx";
-import Classification from "./ch2/Classification.jsx";
+import KeyTakeaways from "./ch2/KeyTakeaways.jsx";
 import ResearchGap from "./ch2/ResearchGap.jsx";
 import Justification from "./ch2/Justification.jsx";
 
@@ -49,9 +49,9 @@ export const SLIDES = [
   { id: "motivation", chapter: 1, title: "Motivation, Scope & Main Contribution", presenter: P.hawraa, component: MotivationScope },
 
   // Chapter 2 – Literature Review
-  { id: "selection", chapter: 2, title: "How we selected the studies", presenter: P.jood, component: StudySelection },
+  { id: "selection", chapter: 2, title: "Selection and classification", presenter: P.jood, component: StudySelection },
   { id: "years", chapter: 2, title: "Publication years", presenter: P.jood, component: PublicationYears },
-  { id: "classification", chapter: 2, title: "Classification of studies", presenter: P.jood, component: Classification },
+  { id: "takeaways", chapter: 2, title: "What the closest studies show", presenter: P.jood, component: KeyTakeaways },
   { id: "gap", chapter: 2, title: "Research Gap", presenter: P.remas, component: ResearchGap },
   { id: "justification", chapter: 2, title: "Justification", presenter: P.remas, component: Justification },
 
