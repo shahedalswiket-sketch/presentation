@@ -5,7 +5,7 @@ import { Icon, SlideTitle } from "../../components/ui.jsx";
 const OBJECTIVES = [
   { id: "O1", icon: "brain", t: "Build Machine Learning Models", d: "Develop a classification model to identify delayed and on-time flights, and a regression model to predict delay duration." },
   { id: "O2", icon: "target", t: "Select the Best Algorithms", d: "Evaluate and compare different algorithms to identify the best-performing models for classification and regression." },
-  { id: "O3", icon: "map", t: "Provide Travel Recommendations", d: "Recommend alternative flights, hotels, and transportation options based on the passenger’s destination, budget, and ticket class (if applicable)." },
+  { id: "O3", icon: "map", t: "Create Algorithm-Based Systems", d: "Create algorithm-based systems that recommend alternative flights, hotels, and transportation options based on the passenger’s destination, budget, and ticket class (if applicable)." },
   { id: "O4", icon: "lang", t: "Integrate a Bilingual Application", d: "Combine the developed models and recommendation system into one application supporting Arabic and English." },
   { id: "O5", icon: "done", t: "Test and Evaluate", d: "Assess the application using predefined test cases to ensure that its main features function as expected." },
 ];

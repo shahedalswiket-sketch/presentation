@@ -35,7 +35,12 @@ export default function Preprocessing() {
               <i style={{ flex: 15 }}><b>15%</b>Validation</i>
               <i style={{ flex: 15 }}><b>15%</b>Testing</i>
             </div>
-            <p className="sm">Preserves class proportions.</p>
+            <ul className="split-key">
+              <li><b>70% Training:</b> the models learn from this data.</li>
+              <li><b>15% Validation:</b> used to compare and tune the models.</li>
+              <li><b>15% Testing:</b> unseen data for the final evaluation.</li>
+            </ul>
+            <p className="sm">The 70 / 15 / 15 ratios are based on previous studies. Stratified, so each part keeps the same class proportions.</p>
           </div>
           <div className="panel soft">
             <h4>Prediction targets</h4>

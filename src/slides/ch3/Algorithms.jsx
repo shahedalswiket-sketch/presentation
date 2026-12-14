@@ -44,18 +44,34 @@ function Visual({ kind }) {
   );
 }
 
+// Grouped by task: Prediction (regression) and Detection (classification).
+const GROUPS = [
+  { t: "Prediction", s: "Regression", algos: ["rf", "cat"] },
+  { t: "Detection", s: "Classification", algos: ["xgb"] },
+];
+
 export default function Algorithms() {
   const [on, setOn] = useState(null);
   return (
     <>
-      <SlideTitle kicker="Methodology">Algorithms</SlideTitle>
-      <div className="algos">
-        {ALGOS.map((a, i) => (
-          <button key={a.n} className={"algo" + (on === i ? " on" : on === null ? "" : " dim")} onClick={() => setOn(on === i ? null : i)} style={{ animationDelay: i * 0.1 + "s" }}>
-            <Visual kind={a.kind} />
-            <h3>{a.n}</h3>
-            <p>{a.d}</p>
-          </button>
+      <SlideTitle kicker="Methodology">Machine Learning Algorithms</SlideTitle>
+      <div className="algo-groups">
+        {GROUPS.map((g, gi) => (
+          <section key={g.t} className={"algo-group g" + gi}>
+            <header><h3>{g.t}</h3><span>{g.s}</span></header>
+            <div className="algos" style={{ gridTemplateColumns: `repeat(${g.algos.length}, 1fr)` }}>
+              {g.algos.map((k) => {
+                const i = ALGOS.findIndex((a) => a.kind === k);
+                const a = ALGOS[i];
+                return (
+                  <button key={a.n} className={"algo" + (on === i ? " on" : on === null ? "" : " dim")} onClick={() => setOn(on === i ? null : i)} style={{ animationDelay: i * 0.1 + "s" }}>
+                    <Visual kind={a.kind} />
+                    <h3>{a.n}</h3>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         ))}
       </div>
     </>

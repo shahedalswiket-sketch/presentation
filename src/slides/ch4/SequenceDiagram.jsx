@@ -71,16 +71,44 @@ const FLOWS = {
   },
 };
 
+// Splits a long participant name over two lines.
+function nameLines(p) {
+  if (p.length <= 13 || !p.includes(" ")) return [p];
+  const mid = p.length / 2;
+  let best = -1;
+  for (let i = 0; i < p.length; i++) if (p[i] === " " && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+  return [p.slice(0, best), p.slice(best + 1)];
+}
+
+const FONT = 17;           // message label size (viewBox units)
+const charW = FONT * 0.54;   // rough width of one character
+
 function Diagram({ flow, stage, all }) {
   const W = 900;
-  const top = 58;
-  const row = flow.msgs.length > 13 ? 29 : 32;
+  const top = 66;
+  const row = flow.msgs.length > 13 ? 31 : 35;
   const o = flow.opt;
-  // Extra room above the opt box for its label, and a little after it.
-  const yOf = (i) => top + i * row + 18 + (i >= o.from ? 22 : 0) + (i > o.to ? 8 : 0);
-  const H = top + flow.msgs.length * row + 18 + 30;
+  // Message y positions: extra room above the opt box for its label, a little after it,
+  // and after a self-message (its loop goes below the line).
+  const ys = [];
+  let y = top + 22;
+  flow.msgs.forEach(([a, b], i) => {
+    if (i === o.from) y += 24;
+    if (i > 0) {
+      const [pa, pb] = flow.msgs[i - 1];
+      y += row + (pa === pb ? 12 : 0) + (i === o.to + 1 ? 10 : 0);
+    }
+    ys.push(y);
+  });
+  const yOf = (i) => ys[i];
+  const H = ys[ys.length - 1] + 30;
   const colW = W / flow.parts.length;
   const cx = (i) => colW * i + colW / 2;
+  // Label x for an arrow, kept inside the diagram so it is never cut off at the edges.
+  const labelX = (x1, x2, label) => {
+    const half = (label.length * charW) / 2;
+    return Math.min(Math.max((x1 + x2) / 2, half + 6), W - half - 6);
+  };
   const cur = flow.stages[stage];
   const visible = (i) => all || i <= cur.m[1];
   const active = (i) => all || (i >= cur.m[0] && i <= cur.m[1]);
@@ -88,8 +116,8 @@ function Diagram({ flow, stage, all }) {
   const optActive = active(o.from);
   const ox1 = Math.min(cx(flow.msgs[o.from][0]), cx(flow.msgs[o.from][1])) - 40;
   const ox2 = Math.max(Math.max(cx(flow.msgs[o.from][0]), cx(flow.msgs[o.from][1])) + 40, ox1 + 240);
-  const boxTop = yOf(o.from) - 42;
-  const boxBottom = yOf(o.to) + 12;
+  const boxTop = yOf(o.from) - 50;
+  const boxBottom = yOf(o.to) + 14;
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="seq-svg">
@@ -103,15 +131,22 @@ function Diagram({ flow, stage, all }) {
       {flow.parts.map((p, i) => (
         <g key={p}>
           <line x1={cx(i)} x2={cx(i)} y1={top - 8} y2={H - 6} className="lifeline" />
-          <rect x={cx(i) - colW / 2 + 6} y={6} width={colW - 12} height={36} rx={10} className={"part" + (i === 0 ? " first" : "")} />
-          <text x={cx(i)} y={29} textAnchor="middle" className="part-t">{p}</text>
+          <rect x={cx(i) - colW / 2 + 4} y={4} width={colW - 8} height={48} rx={10} className={"part" + (i === 0 ? " first" : "")} />
+          {(() => {
+            const ls = nameLines(p);
+            return (
+              <text x={cx(i)} y={ls.length > 1 ? 24 : 33} textAnchor="middle" className="part-t">
+                {ls.map((l, k) => <tspan key={k} x={cx(i)} dy={k ? 17 : 0}>{l}</tspan>)}
+              </text>
+            );
+          })()}
         </g>
       ))}
       {optShown && (
         <g className={"opt" + (optActive ? "" : " faded")}>
           <rect x={ox1} y={boxTop} width={ox2 - ox1} height={boxBottom - boxTop} rx={6} />
-          <rect x={ox1} y={boxTop} width={176} height={20} rx={4} className="opt-tag" />
-          <text x={ox1 + 8} y={boxTop + 14} className="opt-t">{o.label}</text>
+          <rect x={ox1} y={boxTop} width={196} height={22} rx={4} className="opt-tag" />
+          <text x={ox1 + 8} y={boxTop + 16} className="opt-t">{o.label}</text>
         </g>
       )}
       {flow.msgs.map(([a, b, label, ret], i) => {
@@ -131,7 +166,7 @@ function Diagram({ flow, stage, all }) {
         return (
           <g key={i} className={"msg " + cls}>
             <line x1={x1} x2={x2 + (x2 > x1 ? -2 : 2)} y1={y} y2={y} strokeDasharray={ret ? "6 5" : ""} markerEnd={`url(#arr-${cls})`} />
-            <text x={(x1 + x2) / 2} y={y - 6} textAnchor="middle">{label}</text>
+            <text x={labelX(x1, x2, label)} y={y - 9} textAnchor="middle">{label}</text>
           </g>
         );
       })}

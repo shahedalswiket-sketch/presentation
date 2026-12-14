@@ -22,8 +22,8 @@ src/
   components/ui.jsx       icons, logo, animated numbers, titles, zoomable image
   slides/index.js         ORDER of the slides + who presents each one
   slides/opening/         Title, Outline
-  slides/ch1/             Fatima (Background, Problem), Raghad (Aim), Hawraa (Motivation/Scope/Contribution)
-  slides/ch2/             Jood (Selection & classification, Years, Key takeaways), Remas (Gap, Justification)
+  slides/ch1/             Fatima (Background, Problem), Raghad (Aim), Hawraa (Motivation/Contribution)
+  slides/ch2/             Jood (Selection & classification, Years, Key takeaways, Gap), Remas (Existing apps, Justification)
   slides/ch3/             Zahra K (Approach, Workflow A/B/C), Shahad T (Dataset, Preprocessing),
                           Fajer (Tools, Algorithms), Rahma (Functional, Non-functional)
   slides/ch4/             Zahra A (Architecture), Fatimah S (Sequence diagrams),

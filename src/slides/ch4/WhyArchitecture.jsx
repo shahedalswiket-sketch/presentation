@@ -3,7 +3,7 @@
 // Keys: → / clicker = next point (then next slide), ← = previous point.
 import React, { useEffect, useState } from "react";
 import { SlideTitle } from "../../components/ui.jsx";
-import ArchDiagram, { DESIGN_H, DESIGN_W, FitBox } from "../../components/ArchDiagram.jsx";
+import ArchDiagram, { ArchFrame, FullViewButton } from "../../components/ArchDiagram.jsx";
 
 const POINTS = [
   { t: "Models run on the backend, keeping the mobile app lightweight", parts: ["app", "models"] },
@@ -15,6 +15,7 @@ const POINTS = [
 
 export default function WhyArchitecture() {
   const [on, setOn] = useState(0);
+  const [full, setFull] = useState(false);
   const last = POINTS.length - 1;
 
   useEffect(() => {
@@ -29,10 +30,13 @@ export default function WhyArchitecture() {
   const p = POINTS[on];
   return (
     <>
-      <SlideTitle kicker="4.2.1 System Design">Why This Architecture?</SlideTitle>
-      <FitBox w={DESIGN_W} h={DESIGN_H} className="why-fit">
+      <div className="title-row arch-head">
+        <SlideTitle kicker="4.2.1 System Design">Why This Architecture?</SlideTitle>
+        <FullViewButton onClick={() => setFull(true)} />
+      </div>
+      <ArchFrame full={full} onClose={() => setFull(false)}>
         <ArchDiagram active={p.parts} warn={p.warn} />
-      </FitBox>
+      </ArchFrame>
       <ol className="why-points">
         {POINTS.map((x, i) => (
           <li key={x.t}>

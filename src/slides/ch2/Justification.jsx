@@ -16,7 +16,7 @@ export default function Justification() {
   }, []);
   return (
     <>
-      <SlideTitle kicker="Chapter 2 | Justification" lead="AeroWise addresses the identified gap by connecting delay prediction with passenger-focused recommendations.">Why AeroWise?</SlideTitle>
+      <SlideTitle kicker="Chapter 2 | Justification" lead="Existing apps split flights, hotels and rides across different platforms, and none predicts delays. AeroWise is needed to connect delay prediction with passenger-focused recommendations in one application.">Why AeroWise?</SlideTitle>
       <div className="jst">
         <div className="jst-pred">
           <span className="lbl">Flight delay prediction</span>

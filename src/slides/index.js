@@ -14,6 +14,7 @@ import StudySelection from "./ch2/StudySelection.jsx";
 import PublicationYears from "./ch2/PublicationYears.jsx";
 import KeyTakeaways from "./ch2/KeyTakeaways.jsx";
 import ResearchGap from "./ch2/ResearchGap.jsx";
+import ExistingApps from "./ch2/ExistingApps.jsx";
 import Justification from "./ch2/Justification.jsx";
 
 import ResearchApproach from "./ch3/ResearchApproach.jsx";
@@ -46,13 +47,14 @@ export const SLIDES = [
   { id: "background", chapter: 1, title: "Introduction & Background", presenter: P.fatima, component: Background },
   { id: "problem", chapter: 1, title: "Problem Statement", presenter: P.fatima, component: ProblemStatement },
   { id: "aim", chapter: 1, title: "Aim & Objectives", presenter: P.raghad, component: AimObjectives },
-  { id: "motivation", chapter: 1, title: "Motivation, Scope & Main Contribution", presenter: P.hawraa, component: MotivationScope },
+  { id: "motivation", chapter: 1, title: "Motivation & Main Contribution", presenter: P.hawraa, component: MotivationScope },
 
   // Chapter 2 – Literature Review
   { id: "selection", chapter: 2, title: "Selection and classification", presenter: P.jood, component: StudySelection },
   { id: "years", chapter: 2, title: "Publication years", presenter: P.jood, component: PublicationYears },
   { id: "takeaways", chapter: 2, title: "What the closest studies show", presenter: P.jood, component: KeyTakeaways },
-  { id: "gap", chapter: 2, title: "Research Gap", presenter: P.remas, component: ResearchGap },
+  { id: "gap", chapter: 2, title: "Research Gap", presenter: P.jood, component: ResearchGap },
+  { id: "existing-apps", chapter: 2, title: "Existing Applications & Their Limitations", presenter: P.remas, component: ExistingApps },
   { id: "justification", chapter: 2, title: "Justification", presenter: P.remas, component: Justification },
 
   // Chapter 3 – Methodology and Requirements

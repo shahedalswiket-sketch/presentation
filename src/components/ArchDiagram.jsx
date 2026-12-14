@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Icon } from "./ui.jsx";
 
 export const DESIGN_W = 1100;
-export const DESIGN_H = 590;
+export const DESIGN_H = 662;
 
 /* Scales a fixed-size design to fit its container. */
 export function FitBox({ w, h, children, className = "" }) {
@@ -20,6 +20,26 @@ export function FitBox({ w, h, children, className = "" }) {
       <div style={{ width: w, height: h, transform: `scale(${s})` }}>{children}</div>
     </div>
   );
+}
+
+/* The figure on its slide, or filling the whole screen in full view (Esc or the button closes it). */
+export function ArchFrame({ full, onClose, children }) {
+  useEffect(() => {
+    if (!full) return;
+    const k = (e) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } };
+    window.addEventListener("keydown", k, true);
+    return () => window.removeEventListener("keydown", k, true);
+  }, [full, onClose]);
+  return (
+    <div className={"arch-frame" + (full ? " full" : "")}>
+      {full && <button className="live-close" onClick={onClose}><Icon name="x" size={18} /> Back to slide</button>}
+      <FitBox w={DESIGN_W} h={DESIGN_H} className="arch-fit">{children}</FitBox>
+    </div>
+  );
+}
+
+export function FullViewButton({ onClick }) {
+  return <button className="btn primary arch-fullbtn" onClick={onClick}><Icon name="zoom" size={18} /> Full view</button>;
 }
 
 /* What each part does — shown when it is selected. */
