@@ -53,7 +53,7 @@ export const SLIDES = [
   { id: "selection", chapter: 2, title: "Selection and classification", presenter: P.jood, component: StudySelection },
   { id: "years", chapter: 2, title: "Publication years", presenter: P.jood, component: PublicationYears },
   { id: "takeaways", chapter: 2, title: "What the closest studies show", presenter: P.jood, component: KeyTakeaways },
-  { id: "gap", chapter: 2, title: "Research Gap", presenter: P.jood, component: ResearchGap },
+  { id: "gap", chapter: 2, title: "Research Gap", presenter: P.remas, component: ResearchGap },
   { id: "existing-apps", chapter: 2, title: "Existing Applications & Their Limitations", presenter: P.remas, component: ExistingApps },
   { id: "justification", chapter: 2, title: "Justification", presenter: P.remas, component: Justification },
 

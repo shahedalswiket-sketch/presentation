@@ -337,8 +337,6 @@
 .split i:nth-child(2) { background: var(--plum); color: #fff; }
 .split i:nth-child(3) { background: #8f2c6b; color: #fff; }
 .viewport[data-theme="dark"] .split i:nth-child(1) { background: #2c3290; }
-.split-key { margin: 0 0 8px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.35; }
-.split-key b { color: var(--accent); }
 .target { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
 .target > span { width: 40px; height: 40px; border-radius: 12px; background: var(--card); color: var(--accent); display: grid; place-items: center; flex: none; }
 .target b { font-size: 17px; }
@@ -353,19 +351,17 @@
 .viewport[data-theme="dark"] .tool.g-ml { border-top-color: var(--accent); }
 .tool.dim { opacity: .25; transform: scale(.97); }
 
-.algo-groups { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; flex: 1; max-height: 520px; }
-.algo-group { display: flex; flex-direction: column; gap: 12px; border-radius: 28px; padding: 14px; animation: up .5s both; }
-.algo-group.g0 { background: var(--soft); }
-.algo-group.g1 { background: var(--panel-navy); color: var(--cream); animation-delay: .15s; }
-.algo-group header { display: flex; align-items: baseline; gap: 12px; padding: 4px 10px 0; }
-.algo-group header h3 { font-size: 26px; }
-.algo-group header span { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
-.algo-group.g1 header span { color: var(--lav); }
-.algos { display: grid; gap: 14px; flex: 1; }
-.algo { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; transition: opacity .3s, transform .3s, background .3s; animation: up .5s both; }
-.algo-group.g1 .algo { background: rgba(255, 255, 255, .08); color: var(--cream); border: 0; }
-.algo-vis { width: 100%; height: 190px; color: var(--accent); }
-.algo-group.g1 .algo-vis { color: var(--lav); }
+.algos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; max-height: 500px; }
+.algo { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 26px 22px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; transition: opacity .3s, transform .3s, background .3s; animation: up .5s both; }
+.algo:nth-child(2) { background: var(--panel-navy); color: var(--cream); border: 0; }
+.algo-vis { width: 100%; height: 170px; color: var(--accent); }
+.algo:nth-child(2) .algo-vis { color: var(--lav); }
+.algo-uses { margin: 0; width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.algo-uses div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 10px; border-radius: 14px; background: var(--soft); }
+.algo:nth-child(2) .algo-uses div { background: rgba(255, 255, 255, .08); }
+.algo-uses dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.algo:nth-child(2) .algo-uses dt { color: var(--lav); }
+.algo-uses dd { margin: 0; font-size: 17px; font-weight: 600; }
 .algo-t { font-size: 13px; font-weight: 600; fill: currentColor; }
 .algo-t.sm { font-size: 11px; }
 .algo-out { fill: var(--accent-soft); stroke: currentColor; }

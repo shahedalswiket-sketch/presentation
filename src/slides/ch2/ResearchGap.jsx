@@ -1,4 +1,4 @@
-// Presenter: Jood Alali
+// Presenter: Remas Alqahtani
 // Content from Section 2.3 of the report. Only the limitations are shown (the solutions were removed).
 import React from "react";
 import { SlideTitle } from "../../components/ui.jsx";

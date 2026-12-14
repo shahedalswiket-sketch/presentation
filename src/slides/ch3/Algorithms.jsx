@@ -3,9 +3,9 @@ import React, { useState } from "react";
 import { SlideTitle } from "../../components/ui.jsx";
 
 const ALGOS = [
-  { n: "Random Forest", d: "Combines the predictions of multiple decision trees to improve prediction stability and reduce errors.", kind: "rf" },
-  { n: "XGBoost", d: "Builds decision trees sequentially, where each new tree works on correcting the errors made by previous trees.", kind: "xgb" },
-  { n: "CatBoost", d: "Uses gradient boosting to build accurate predictions and can handle categorical features, such as airlines and airports.", kind: "cat" },
+  { n: "Random Forest", d: "Combines the predictions of multiple decision trees to improve prediction stability and reduce errors.", kind: "rf", reg: "RandomForestRegressor", cls: "RandomForestClassifier" },
+  { n: "XGBoost", d: "Builds decision trees sequentially, where each new tree works on correcting the errors made by previous trees.", kind: "xgb", reg: "XGBRegressor", cls: "XGBClassifier" },
+  { n: "CatBoost", d: "Uses gradient boosting to build accurate predictions and can handle categorical features, such as airlines and airports.", kind: "cat", reg: "CatBoostRegressor", cls: "CatBoostClassifier" },
 ];
 
 function Tree({ x, y, s = 1 }) {
@@ -44,34 +44,21 @@ function Visual({ kind }) {
   );
 }
 
-// Grouped by task: Prediction (regression) and Detection (classification).
-const GROUPS = [
-  { t: "Prediction", s: "Regression", algos: ["rf", "cat"] },
-  { t: "Detection", s: "Classification", algos: ["xgb"] },
-];
-
 export default function Algorithms() {
   const [on, setOn] = useState(null);
   return (
     <>
       <SlideTitle kicker="Methodology">Machine Learning Algorithms</SlideTitle>
-      <div className="algo-groups">
-        {GROUPS.map((g, gi) => (
-          <section key={g.t} className={"algo-group g" + gi}>
-            <header><h3>{g.t}</h3><span>{g.s}</span></header>
-            <div className="algos" style={{ gridTemplateColumns: `repeat(${g.algos.length}, 1fr)` }}>
-              {g.algos.map((k) => {
-                const i = ALGOS.findIndex((a) => a.kind === k);
-                const a = ALGOS[i];
-                return (
-                  <button key={a.n} className={"algo" + (on === i ? " on" : on === null ? "" : " dim")} onClick={() => setOn(on === i ? null : i)} style={{ animationDelay: i * 0.1 + "s" }}>
-                    <Visual kind={a.kind} />
-                    <h3>{a.n}</h3>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+      <div className="algos">
+        {ALGOS.map((a, i) => (
+          <button key={a.n} className={"algo" + (on === i ? " on" : on === null ? "" : " dim")} onClick={() => setOn(on === i ? null : i)} style={{ animationDelay: i * 0.1 + "s" }}>
+            <Visual kind={a.kind} />
+            <h3>{a.n}</h3>
+            <dl className="algo-uses">
+              <div><dt>Regression</dt><dd>{a.reg}</dd></div>
+              <div><dt>Classification</dt><dd>{a.cls}</dd></div>
+            </dl>
+          </button>
         ))}
       </div>
     </>
