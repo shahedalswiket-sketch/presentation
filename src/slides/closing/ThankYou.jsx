@@ -12,7 +12,7 @@ export default function ThankYou() {
         <h1>Thank you</h1>
         <p className="lead">Questions are welcome</p>
         <div className="team">{TEAM.map((n) => <span key={n}>{n}</span>)}</div>
-        <p className="cover-meta">Supervised by <b>Dr. Asma Al Shammari</b></p>
+        <p className="cover-meta">Supervised by <b>Dr. Asma Alshammari</b></p>
       </div>
     </div>
   );

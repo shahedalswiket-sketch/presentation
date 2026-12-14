@@ -24,7 +24,7 @@ export default function TitleSlide() {
         <h1>Flight Delay Prediction and Passenger Decision Support</h1>
         <p className="lead">CSC 401 · Graduation Project Proposal</p>
         <p className="cover-meta">
-          Supervised by <b>Dr. Asma Al Shammari</b><br />
+          Supervised by <b>Dr. Asma Alshammari</b><br />
           Computer Science Department · College of Science and Humanities in Jubail<br />
           Imam Abdulrahman Bin Faisal University · 13 December 2026
         </p>
